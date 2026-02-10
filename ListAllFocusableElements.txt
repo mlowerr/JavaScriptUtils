@@ -1,7 +1,9 @@
-#Past into DevTools console to see a numbered list of all focusable elements; useful as reference in conjunction with reviewing tabstops.
+# Paste into DevTools console to see a numbered list of focusable elements; useful as reference in conjunction with reviewing tab stops.
 
-(function() {
-  const focusableSelectors = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+(function () {
+  const focusableSelectors =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   const elements = Array.from(document.querySelectorAll(focusableSelectors));
 
   const sortedElements = elements.sort((a, b) => {
@@ -10,11 +12,17 @@
     return tabA - tabB || 0; // Sort by tabindex first, then source order
   });
 
-  console.table(sortedElements.map((el, index) => ({
-    Order: index + 1,
-    Tag: el.tagName,
-    Text: el.innerText.trim().substring(0, 30) || el.placeholder || el.ariaLabel || "N/A",
-    TabIndex: el.tabIndex,
-    Element: el
-  })));
+  console.table(
+    sortedElements.map((el, index) => ({
+      Order: index + 1,
+      Tag: el.tagName,
+      Text:
+        el.innerText.trim().substring(0, 30) ||
+        el.placeholder ||
+        el.getAttribute('aria-label') ||
+        'N/A',
+      TabIndex: el.tabIndex,
+      Element: el,
+    })),
+  );
 })();
